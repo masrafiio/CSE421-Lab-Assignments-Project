@@ -1,0 +1,25 @@
+Edge_Router
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 s0/0/0
+
+ip route 0.0.0.0 0.0.0.0 s0/0/1 5
+
+int s0/0/0
+shut
+show ip route
+
+int s0/0/0
+no shut
+show ip route
+
+ipv6 unicast-routing
+ipv6 route ::/0 2001:DB8:A:2::1 5
+
+int s0/0/0
+shut
+show ipv6 route
+
+int s0/0/0
+no shut
+show ipv6 route
